@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF Headshot Lab</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090b0e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top, #401619, #090b0e 60%);
+}
+
+.login-wrap {
+  width: 100%;
+  max-width: 430px;
+}
+
+.login-video-wrap {
+  width: 100%;
+  height: 220px;
+  margin: 0 auto 25px;
+  overflow: hidden;
+  border: 1px solid #343b44;
+  border-radius: 18px;
+  background: #020304;
+  box-shadow: 0 0 22px rgba(255, 34, 34, .12);
+}
+
+.login-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.eye-title {
+  text-align: center;
+  letter-spacing: 5px;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.login-card {
+  padding: 25px;
+  border-radius: 22px;
+  background: #14181e;
+  border: 1px solid #343b44;
+}
+
+.login-card h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.login-card h1 span {
+  color: #ff6258;
+}
+
+.login-card p {
+  color: #929ca7;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  margin: 15px 0 7px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #090e13;
+  border: 1px solid #35404a;
+  border-radius: 12px;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ff6258;
+}
+
+.headshot-select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #090e13;
+  border: 1px solid #35404a;
+  border-radius: 12px;
+  color: white;
+  outline: none;
+}
+
+.headshot-note {
+  color: #929ca7;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #ff7666;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.password-box input {
+  padding-right: 75px;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #ff6258, #dc2835);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.error {
+  color: #ff7777;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.login-footer {
+  color: #68737e;
+  text-align: center;
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+#dashboardPage {
+  display: none;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #ff6258;
+}
+
+.status {
+  font-size: 10px;
+  color: #c6f36b;
+  border: 1px solid #343b44;
+  padding: 9px;
+  border-radius: 30px;
+}
+
+.hero {
+  padding: 30px 22px;
+  border-radius: 22px;
+  background: linear-gradient(130deg, #281719, #171b22);
+  border: 1px solid #593235;
+  margin-bottom: 25px;
+}
+
+.hero small {
+  color: #ff7666;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 39px;
+  line-height: 1;
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  color: #ff7666;
+}
+
+.hero p {
+  color: #aeb8c1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.section-title {
+  margin: 25px 0 12px;
+}
+
+.section-title small {
+  color: #ff7666;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  font-size: 19px;
+}
+
+.card {
+  background: #14191f;
+  border: 1px solid #303943;
+  border-radius: 17px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.preset {
+  width: 100%;
+  padding: 15px;
+  background: #10151a;
+  color: white;
+  border: 1px solid #35404a;
+  border-radius: 12px;
+  text-align: left;
+  margin: 5px 0;
+}
+
+.preset.active {
+  border-color: #ff6258;
+  background: #321c20;
+}
+
+.preset strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.preset small {
+  color: #929ca7;
+}
+
+.range-row {
+  margin: 20px 0;
+}
+
+.range-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.range-head output {
+  color: #c6f36b;
+  font-weight: bold;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: #ff6258;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat {
+  background: #0b1015;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #303943;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+}
+
+.stat small {
+  color: #929ca7;
+  font-size: 10px;
+}
+
+.action-btn {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff514b;
+  color: white;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.secondary {
+  background: #303943;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #c6f36b;
+  color: #101510;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  display: none;
+}
+
+@media(max-width:480px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .login-card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section id="loginPage">
+<div class="login-wrap">
+
+  <div class="login-video-wrap">
+    <video
+      class="login-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      webkit-playsinline
+      preload="auto"
+    >
+      <source src="https://ganga--link--ghhzdp9sv8hk.code.run/i/3weke79jiv.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="eye-title">WELCOME PLAYER</div>
+
+  <div style="text-align:center;margin-bottom:15px">
+    <button class="action-btn secondary" id="musicBtn">
+      MUSIC OFF
+    </button>
+  </div>
+
+  <form class="login-card" id="loginForm">
+
+    <small style="color:#ff7666;letter-spacing:2px">
+      HEADSHOT LAB / ACCESS
+    </small>
+
+    <h1>Masuk ke <span>Panel.</span></h1>
+
+    <p>
+      Masukkan username dan password untuk membuka dashboard.
+    </p>
+
+    <label>Username</label>
+    <input type="text" id="username"
+      placeholder="Masukkan username" required>
+
+    <label>Password</label>
+
+    <div class="password-box">
+      <input type="password" id="password"
+        placeholder="Masukkan password" required>
+
+      <button type="button" id="showPassword">
+        LIHAT
+      </button>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <button class="main-btn" type="submit">
+      Masuk Dashboard
+    </button>
+
+    <div class="login-footer">
+      Akses demo lokal
+    </div>
+
+  </form>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardPage">
+
+<header class="topbar">
+  <div class="logo">HEADSHOT <span>LAB</span></div>
+  <div class="status">PLAYER READY</div>
+</header>
+
+<section class="hero">
+  <small>PLAYER CONFIGURATION / 001</small>
+
+  <h1>BUILD YOUR<br><span>BEST AIM.</span></h1>
+
+  <p>
+    Ruang pengaturan sensitivitas dan kontrol
+    untuk membantu menemukan pengaturan
+    yang nyaman saat bermain Free Fire.
+  </p>
+</section>
+
+<div class="section-title">
+  <small>01 / QUICK START</small>
+  <h2>Pilih gaya bermain</h2>
+</div>
+
+<div class="card">
+
+  <button class="preset active" data-preset="balanced">
+    <strong>Balanced</strong>
+    <small>Kontrol stabil untuk mulai mencoba</small>
+  </button>
+
+  <button class="preset" data-preset="fast">
+    <strong>Fast Drag</strong>
+    <small>Respons terasa lebih cepat</small>
+  </button>
+
+  <button class="preset" data-preset="steady">
+    <strong>Steady Aim</strong>
+    <small>Fokus pada kontrol yang halus</small>
+  </button>
+
+</div>
+
+<div class="section-title">
+  <small>02 / SENSITIVITY</small>
+  <h2>Atur sensitivitas</h2>
+</div>
+
+<div class="card">
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="general">Lihat Sekeliling</label>
+      <output id="generalValue">92</output>
+    </div>
+    <input type="range" id="general" min="0" max="200" value="92">
+  </div>
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="redDot">Red Dot</label>
+      <output id="redDotValue">88</output>
+    </div>
+    <input type="range" id="redDot" min="0" max="200" value="88">
+  </div>
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="scope2">Scope 2x</label>
+      <output id="scope2Value">82</output>
+    </div>
+    <input type="range" id="scope2" min="0" max="200" value="82">
+  </div>
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="scope4">Scope 4x</label>
+      <output id="scope4Value">76</output>
+    </div>
+    <input type="range" id="scope4" min="0" max="200" value="76">
+  </div>
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="sniper">Sniper / AWM</label>
+      <output id="sniperValue">48</output>
+    </div>
+    <input type="range" id="sniper" min="0" max="200" value="48">
+  </div>
+
+  <!-- AUTO HEADSHOT -->
+
+  <div class="range-row">
+    <label for="headshotLevel">Auto Headshot (100%)</label>
+
+    <select class="headshot-select" id="headshotLevel">
+      <option value="20">20%</option>
+      <option value="30">30%</option>
+      <option value="40">40%</option>
+      <option value="50">50%</option>
+      <option value="60">60%</option>
+      <option value="70">70%</option>
+      <option value="80">80%</option>
+      <option value="90">90%</option>
+      <option value="100">100%</option>
+    </select>
+
+    <p class="headshot-note" id="headshotStatus">
+      Level : 20%. Pengaturan ini hanya tersimpan di halaman, LO BEGO KALO MAU YANG 100% HEADSHOT BUY TOLOL
+    </p>
+  </div>
+
+  <button class="action-btn" id="saveSettings">
+    Simpan Pengaturan
+  </button>
+
+  <button class="action-btn secondary" id="resetSettings">
+    Reset
+  </button>
+
+</div>
+
+<div class="section-title">
+  <small>03 / DEVICE SETUP</small>
+  <h2>DPI & Kontrol</h2>
+</div>
+
+<div class="card">
+
+  <div class="range-row">
+    <div class="range-head">
+      <label for="dpi">DPI Catatan</label>
+      <output id="dpiValue">420</output>
+    </div>
+
+    <input type="range" id="dpi"
+      min="320" max="600" step="10" value="420">
+  </div>
+
+  <div class="range-head">
+    <label>Layout Jari</label>
+    <output id="fingerValue">3 jari</output>
+  </div>
+
+  <button class="preset active" data-fingers="3">3 Jari</button>
+  <button class="preset" data-fingers="2">2 Jari</button>
+  <button class="preset" data-fingers="4">4 Jari</button>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="average">77</strong>
+      <small>Rata-rata sensitivitas</small>
+    </div>
+
+    <div class="stat">
+      <strong id="profile">BAL</strong>
+      <small>Preset aktif</small>
+    </div>
+  </div>
+
+</div>
+
+<button class="action-btn secondary" id="logoutBtn">
+  Keluar Dashboard
+</button>
+
+</section>
+
+<div class="toast" id="toast">
+  Pengaturan berhasil disimpan
+</div>
+
+<script>
+
+/* LOGIN */
+
+const loginForm = document.getElementById("loginForm");
+const loginPage = document.getElementById("loginPage");
+const dashboardPage = document.getElementById("dashboardPage");
+
+loginForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value;
+
+  if (!user || !pass) {
+    document.getElementById("error").textContent =
+      "Username dan password wajib diisi.";
+    return;
+  }
+
+  loginPage.style.display = "none";
+  dashboardPage.style.display = "block";
+
+  window.scrollTo(0, 0);
+});
+
+/* PASSWORD */
+
+document.getElementById("showPassword")
+.addEventListener("click", function() {
+
+  const input = document.getElementById("password");
+
+  if (input.type === "password") {
+    input.type = "text";
+    this.textContent = "SEMBUNYIKAN";
+  } else {
+    input.type = "password";
+    this.textContent = "LIHAT";
+  }
+
+});
+
+/* MUSIC */
+
+let audio;
+let musicInterval;
+let musicActive = false;
+let note = 0;
+
+const melody = [
+  110, 146.83, 164.81, 146.83,
+  123.47, 146.83, 184.99, 164.81
+];
+
+document.getElementById("musicBtn")
+.addEventListener("click", async function() {
+
+  if (!audio) {
+    audio = new (window.AudioContext ||
+      window.webkitAudioContext)();
+  }
+
+  await audio.resume();
+  musicActive = !musicActive;
+
+  if (musicActive) {
+
+    this.textContent = "MUSIC ON";
+
+    musicInterval = setInterval(() => {
+
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type = "triangle";
+      oscillator.frequency.value = melody[note];
+
+      gain.gain.setValueAtTime(0.04, audio.currentTime);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audio.currentTime + 0.3
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.3);
+
+      note = (note + 1) % melody.length;
+
+    }, 350);
+
+  } else {
+
+    this.textContent = "MUSIC OFF";
+    clearInterval(musicInterval);
+
+  }
+
+});
+
+/* SENSITIVITY */
+
+const defaults = {
+  general: 92,
+  redDot: 88,
+  scope2: 82,
+  scope4: 76,
+  sniper: 48,
+  dpi: 420
+};
+
+const presets = {
+
+  balanced: {
+    general: 92,
+    redDot: 88,
+    scope2: 82,
+    scope4: 76,
+    sniper: 48
+  },
+
+  fast: {
+    general: 112,
+    redDot: 104,
+    scope2: 94,
+    scope4: 86,
+    sniper: 55
+  },
+
+  steady: {
+    general: 82,
+    redDot: 78,
+    scope2: 72,
+    scope4: 66,
+    sniper: 42
+  }
+
+};
+
+let activePreset = "balanced";
+let fingers = 3;
+
+const ids = [
+  "general",
+  "redDot",
+  "scope2",
+  "scope4",
+  "sniper"
+];
+
+function updateValues() {
+
+  ids.forEach(id => {
+    document.getElementById(id + "Value").textContent =
+      document.getElementById(id).value;
+  });
+
+  document.getElementById("dpiValue").textContent =
+    document.getElementById("dpi").value;
+
+  const total = ids.reduce((sum, id) => {
+    return sum + Number(document.getElementById(id).value);
+  }, 0);
+
+  document.getElementById("average").textContent =
+    Math.round(total / ids.length);
+
+  document.getElementById("profile").textContent =
+    activePreset === "balanced" ? "BAL" :
+    activePreset === "fast" ? "FAST" :
+    activePreset === "steady" ? "STDY" : "CUSTOM";
+
+  document.getElementById("fingerValue").textContent =
+    fingers + " jari";
+}
+
+/* RANGE INPUT */
+
+ids.concat("dpi").forEach(id => {
+
+  document.getElementById(id).addEventListener("input", () => {
+
+    activePreset = "custom";
+
+    document.querySelectorAll("[data-preset]")
+      .forEach(button => button.classList.remove("active"));
+
+    updateValues();
+
+  });
+
+});
+
+/* PRESET */
+
+document.querySelectorAll("[data-preset]")
+.forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    activePreset = this.dataset.preset;
+
+    ids.forEach(id => {
+      document.getElementById(id).value =
+        presets[activePreset][id];
+    });
+
+    document.querySelectorAll("[data-preset]")
+      .forEach(b => b.classList.remove("active"));
+
+    this.classList.add("active");
+
+    updateValues();
+
+  });
+
+});
+
+/* FINGER LAYOUT */
+
+document.querySelectorAll("[data-fingers]")
+.forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    fingers = Number(this.dataset.fingers);
+
+    document.querySelectorAll("[data-fingers]")
+      .forEach(b => b.classList.remove("active"));
+
+    this.classList.add("active");
+
+    updateValues();
+
+  });
+
+});
+
+/* AUTO HEADSHOT - 100% */
+
+const headshotLevel = document.getElementById("headshotLevel");
+const headshotStatus = document.getElementById("headshotStatus");
+
+headshotLevel.value = localStorage.getItem("headshotLevel") || "20";
+
+headshotStatus.textContent =
+  "Level : " + headshotLevel.value +
+  "%. LO BEGO KALO MAU YANG 100% HEADSHOT BUY TOLOL";
+
+headshotLevel.addEventListener("change", function() {
+
+  headshotStatus.textContent =
+    "Level : " + this.value +
+    "%. LO BEGO KALO MAU YANG 100% HEADSHOT BUY TOLOL";
+
+  localStorage.setItem("headshotLevel", this.value);
+
+});
+
+/* SAVE SETTINGS */
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+
+}
+
+document.getElementById("saveSettings")
+.addEventListener("click", () => {
+
+  const data = {
+    values: {},
+    dpi: document.getElementById("dpi").value,
+    headshotLevel: document.getElementById("headshotLevel").value,
+    fingers,
+    activePreset
+  };
+
+  ids.forEach(id => {
+    data.values[id] =
+      document.getElementById(id).value;
+  });
+
+  localStorage.setItem(
+    "ffHeadshotSettings",
+    JSON.stringify(data)
+  );
+
+  showToast("Pengaturan berhasil disimpan");
+
+});
+
+/* RESET */
+
+document.getElementById("resetSettings")
+.addEventListener("click", () => {
+
+  ids.forEach(id => {
+    document.getElementById(id).value = defaults[id];
+  });
+
+  document.getElementById("dpi").value = defaults.dpi;
+
+  headshotLevel.value = "20";
+  headshotStatus.textContent =
+    "Level : 20%. LO BEGO KALO MAU YANG 100% HEADSHOT BUY TOLOL";
+
+  localStorage.setItem("headshotLevel", "20");
+
+  activePreset = "balanced";
+  fingers = 3;
+
+  document.querySelectorAll("[data-preset]")
+    .forEach(b => {
+      b.classList.toggle(
+        "active",
+        b.dataset.preset === "balanced"
+      );
+    });
+
+  document.querySelectorAll("[data-fingers]")
+    .forEach(b => {
+      b.classList.toggle(
+        "active",
+        Number(b.dataset.fingers) === 3
+      );
+    });
+
+  updateValues();
+  showToast("Pengaturan direset");
+
+});
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+.addEventListener("click", () => {
+
+  dashboardPage.style.display = "none";
+  loginPage.style.display = "flex";
+
+  document.getElementById("password").value = "";
+
+  window.scrollTo(0, 0);
+
+});
+
+updateValues();
+
+</script>
+
+</body>
+</html>
